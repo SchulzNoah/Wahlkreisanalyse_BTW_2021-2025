@@ -197,7 +197,11 @@ server <- function(input, output, session) {
   
   output$wahlkarte <- renderLeaflet({
     leaflet(options = leafletOptions(preferCanvas = TRUE)) %>%
-      addProviderTiles("CartoDB.Positron") %>%
+      # Hintergrundkarte: CARTO-Basemaps (CartoDB.Positron) verlangen inzwischen
+      # einen API-Key und zeigen ohne Key ein "API KEY REQUIRED"-Wasserzeichen.
+      # Esri.WorldGrayCanvas ist ein vergleichbar dezenter, heller Grauton-Stil
+      # und funktioniert ohne API-Key.
+      addProviderTiles(providers$Esri.WorldGrayCanvas) %>%
       setView(lng = 10.45, lat = 51.16, zoom = 6)
   })
   
