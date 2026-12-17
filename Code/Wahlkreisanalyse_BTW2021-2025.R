@@ -197,7 +197,7 @@ server <- function(input, output, session) {
   
   output$wahlkarte <- renderLeaflet({
     leaflet(options = leafletOptions(preferCanvas = TRUE)) %>%
-      addProviderTiles("CartoDB.Positron") %>%
+      addProviderTiles(providers$Esri.WorldGrayCanvas) %>%
       setView(lng = 10.45, lat = 51.16, zoom = 6)
   })
   
